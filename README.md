@@ -1,53 +1,43 @@
-# starter — "Learning Mission"
+# FracKick ⚽ — team T02
 
-A small tutoring app that becomes yours. It has four screens:
+A fractions tutor for **Leo, 9**, a 4th grader who loves soccer and gets
+frustrated when math feels like homework. Practice is a soccer game: kick the
+ball into the goal net with the right fraction to score.
 
-1. **Get to know me** — who the learner is and why they're learning.
-2. **What I'm studying** — paste notes or upload photos/a PDF, and the app picks out the key ideas.
-3. **Practice** — questions written from those ideas, answered right in the app.
-4. **How did I do** — each answer marked, with kind feedback and what to try next.
+Built from the team's own copy of the tutoring starter kit, following our Miro
+prototype (FracKick screens) and building blocks (Define card).
+
+## The four screens
+
+1. **Get to know me** (`/onboard`) — "Hey there, superstar! ⚽": name, what
+   you're learning, why, and level.
+2. **What I'm studying** (`/sessions/new`) — "Load Your Playbook! 📋": snap a
+   photo of the fractions worksheet, paste notes, or use the sample worksheet.
+3. **Practice** (`/sessions/[id]/practice`) — the FracKick game.
+4. **How did I do** (`/sessions/[id]/results`) — "Full Time! ⚽": final score,
+   stars, goal streak, your kicks, and what to practice next.
+
+## The game
+
+- Three goal nets, each with a fraction and a pizza picture, drift side to side.
+- Aim with the arrow keys, number keys `1`–`3` or a tap; kick with Space,
+  Enter or a tap.
+- Right answer: GOAL! The net glows green, confetti, +10 points (+5 per goal
+  in a streak).
+- Wrong answer: the keeper saves it, the net glows red, a hint appears and
+  you re-kick.
+- 3 lives; each wrong kick costs one, and 0 lives ends the round.
+
+Game code: `src/features/game/team/`. Learner, topic and game mode:
+`mission.config.ts`.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:3000 — no API keys needed (mock AI)
+npm run check        # submission checklist
+npm run demo:record  # records submission/demo.webm
 ```
 
-Open http://localhost:3000. No accounts, no keys — the built-in mock AI
-(`AI_PROVIDER=mock`, the default) answers from the files in `fixtures/`, so
-everything works offline. On the "What I'm studying" screen, click
-**"Use the sample material"** to try it with nothing to upload.
-
-## Make it yours
-
-- `mission.config.ts` — the learner, topic, level, question types, colors. Start here.
-- `prompts/teaching-style.md` and `prompts/feedback.md` — how the AI writes, in plain words.
-- `fixtures/` — what the mock AI answers. Rewrite them for your learner so the demo shows your content.
-- `src/features/` — add a feature and switch it on in the config.
-- `src/theme/` — the look.
-
-### Practice as a game
-
-Set `practice.mode: "game"` (multiple choice only) and have your Devin build
-your game from your stickies — see [`src/features/game/README.md`](src/features/game/README.md).
-Paste this into your team's Devin:
-
-> Our Practice is a game. Read the game stickies on our Practice card and build
-> a new game from them in `src/features/game/team/`, following
-> `src/features/game/README.md`.
-
-## Check your work
-
-```bash
-npm run check        # the submission checklist (pass it before you're done)
-npm run demo:record  # records submission/demo.webm of the whole flow
-```
-
-Some files are locked ("core" — the check will tell you if one changed).
-Add new things in `src/features/` or `src/app/` instead.
-
-## Real AI (optional)
-
-Copy `.env.example` to `.env.local`, set `AI_PROVIDER` to `gemini`,
-`anthropic` or `openai`, and add the matching key. The mock works without any.
+The walkthrough video is in `submission/`.
