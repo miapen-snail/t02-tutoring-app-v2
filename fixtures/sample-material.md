@@ -1,14 +1,15 @@
-Place value — class notes
+# Sample: 4th Grade Fractions
 
-Every digit in a number has a place, and the place tells you what the digit
-is worth. In 345, the 3 is in the hundreds place, so it means 300. The 4 is
-in the tens place, so it means 40. The 5 is in the ones place, so it means 5.
+Leo's fractions worksheet from school.
 
-A number like 345 is really 300 + 40 + 5. That is called expanded form.
+A fraction tells you about equal slices. The bottom number (the denominator)
+is how many equal slices the whole pizza is cut into. The top number (the
+numerator) is how many slices you have.
 
-When you compare two numbers, start at the biggest place. 462 is bigger than
-449 because 6 tens is more than 4 tens — it doesn't matter that 9 is bigger
-than 2 in the ones place.
+1. Which pizza shows 1/2? 🍕🍕🍕🍕
+2. What is 1/4 + 1/4?
+3. Which fraction is bigger: 2/3 or 1/3?
 
-You can also regroup: 10 ones makes 1 ten, and 10 tens makes 1 hundred. So
-14 tens is the same as 1 hundred and 4 tens, or 140.
+Tip: when the bottom numbers match, compare the top numbers. To add
+fractions with the same bottom number, add the tops and keep the bottom:
+1/4 + 1/4 = 2/4, which is the same as 1/2.

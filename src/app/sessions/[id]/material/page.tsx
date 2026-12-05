@@ -13,7 +13,7 @@ export default function MaterialPage({ params }: PageProps<"/sessions/[id]/mater
   return (
     <Suspense
       fallback={
-        <PageShell title="What I'm studying">
+        <PageShell step={2} title="Load Your Playbook! 📋">
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -32,8 +32,9 @@ async function Material({ id }: { id: string }) {
 
   return (
     <PageShell
-      title={material.title || "What I'm studying"}
-      intro="Step 2 of 4: what the app found in the material."
+      step={2}
+      title="Playbook loaded! 📋"
+      intro={material.title ? `${material.title}: here's what we'll practice.` : "Here's what we'll practice."}
     >
       <div className="grid gap-6">
         {!ready ? (
@@ -41,11 +42,11 @@ async function Material({ id }: { id: string }) {
         ) : (
           <>
             {material.summary && (
-              <Notice title="In short">
+              <Notice title="In short ⚽">
                 <p>{material.summary}</p>
               </Notice>
             )}
-            <Card title={`Key ideas (${material.key_ideas.length})`} aside="Practice comes from these">
+            <Card title={`Game plan: ${material.key_ideas.length} big ideas 🍕`} aside="Your kicks come from these">
               <ol className="grid gap-3">
                 {material.key_ideas.map((k, i) => (
                   <li key={k.id} className="flex gap-3">
@@ -59,15 +60,15 @@ async function Material({ id }: { id: string }) {
               </ol>
             </Card>
             <div>
-              <ButtonLink href={`/sessions/${id}/practice`} size="lg" data-step="start-practice">
-                Start practice
+              <ButtonLink href={`/sessions/${id}/practice`} size="lg" data-step="start-practice" className="h-14 w-full text-lg sm:w-auto">
+                Start Practice! ⚽
               </ButtonLink>
             </div>
           </>
         )}
 
         {pages.length > 0 && (
-          <Card title="Pages">
+          <Card title="Your worksheet">
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               {pages.map((n) => (
                 <li key={n} className="overflow-hidden rounded-control border border-line bg-surface-muted">

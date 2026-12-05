@@ -2,21 +2,21 @@
   "items": [
     {
       "result": "right",
-      "feedback": "You explained it in your own words — that's real understanding. Keep it up!"
+      "feedback": "GOAL! ⚽ You read the slices just right. Great kick, Leo!"
     },
     {
       "result": "almost",
-      "feedback": "You've got the right idea, and one small part needs another look. Say the number out loud and try once more."
+      "feedback": "So close — that one hit the post! Count all the slices first, then the shaded ones, and you'll score."
     },
     {
       "result": "not_yet",
-      "feedback": "This one is still tricky, and that's okay — it's the idea to practice next. Look at the model answer and see where it differs from yours."
+      "feedback": "Missed this time, and that's okay — every striker misses sometimes. Look at the answer and count the slices with me."
     }
   ],
-  "summary": "Nice work — you finished the whole set. You clearly know that a digit's place decides what it's worth, and comparing numbers is getting easier.",
+  "summary": "Full time! You scored with most of your kicks. You can spot halves and quarters on a pizza, and comparing fractions with the same bottom number is getting easy.",
   "next_steps": [
-    "Practice expanded form with 3-digit numbers.",
-    "Try comparing numbers where the ones digit is bigger in the smaller number.",
-    "Say numbers out loud to hear the places."
+    "Adding fractions with the same denominator (like 1/4 + 1/4)",
+    "Spot fractions that are the same amount, like 2/4 and 1/2",
+    "Use the Hint button when a question feels tricky"
   ]
 }

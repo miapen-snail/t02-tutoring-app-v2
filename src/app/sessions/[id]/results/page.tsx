@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Button, ButtonLink, Card, Notice, PageShell, ProgressDots, ResultBadge } from "@/components/ui";
+import Link from "next/link";
+import { Button, ButtonLink, Card, PageShell } from "@/components/ui";
 import { getSession, type Session } from "@/lib/store";
 import { features } from "@/features";
 import { EvaluatingAnswers } from "./EvaluatingAnswers";
@@ -15,7 +16,7 @@ export default function ResultsPage({ params }: PageProps<"/sessions/[id]/result
   return (
     <Suspense
       fallback={
-        <PageShell title="How did I do">
+        <PageShell step={4} stepLabel="How did I do">
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -44,81 +45,90 @@ async function Results({ id }: { id: string }) {
   const byId = new Map(results.items.map((i) => [i.question_id, i]));
   const resultsFeatures = features.filter((f) => f.Results);
 
+  const right = questions.filter((q) => byId.get(q.id)?.result === "right").length;
+  const total = questions.length || 1;
+  const stars = Math.round((right / total) * 5);
+  let streak = 0;
+  let run = 0;
+  for (const q of questions) {
+    run = byId.get(q.id)?.result === "right" ? run + 1 : 0;
+    streak = Math.max(streak, run);
+  }
+  const short = (text: string) => text.replace(/\s*[🍕⚽]+\s*$/u, "").replace(/\?$/, "?");
+
   return (
-    <PageShell title="How did I do" intro={`Step 4 of 4: ${session.material.title || "your practice set"}.`}>
+    <PageShell step={4} stepLabel="How did I do">
+      <Link href="/" className="mb-4 inline-block text-sm font-bold text-brand-ink">
+        ← Back
+      </Link>
       {!ready ? (
         <EvaluatingAnswers sessionId={id} status={results.status} error={results.error} />
       ) : (
-        <div className="grid gap-6">
-          <Card>
-            <div className="grid gap-4" data-step="results-summary">
-              <ProgressDots states={questions.map((q) => byId.get(q.id)?.result ?? "upcoming")} />
-              {results.summary && <p className="text-lg text-ink">{results.summary}</p>}
-            </div>
-          </Card>
+        <div className="mx-auto grid max-w-xl gap-5">
+          <div className="grid justify-items-center gap-3 text-center" data-step="results-summary">
+            <span aria-hidden className="text-6xl">🏆</span>
+            <h1 className="font-display text-3xl tracking-tight">Full Time! ⚽</h1>
+            <p className="rounded-card bg-accent px-8 py-4 font-display text-2xl font-extrabold text-accent-ink shadow-card">
+              ⭐ Final Score: {right * 10} / {total * 10}
+            </p>
+            <p className="text-3xl tracking-widest text-accent" aria-label={`${stars} out of 5 stars`}>
+              {"★".repeat(stars)}
+              <span className="text-line">{"☆".repeat(5 - stars)}</span>
+            </p>
+            {streak >= 2 && (
+              <p className="rounded-full bg-warning-soft px-4 py-1 text-sm font-bold text-warning">
+                🔥 {streak}-goal streak! Keep it up!
+              </p>
+            )}
+            {results.summary && <p className="text-ink">{results.summary}</p>}
+          </div>
 
           {resultsFeatures.map((f) => (f.Results ? <f.Results key={f.id} session={session} /> : null))}
 
-          <div className="grid gap-4">
-            {questions.map((q) => {
-              const item = byId.get(q.id);
-              return (
-                <Card key={q.id} title={`Question ${q.position}`} aside={item ? <ResultBadge result={item.result} /> : undefined}>
-                  <p className="text-ink">{q.prompt}</p>
-                  {q.choices && (
-                    <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
-                      {Object.entries(q.choices).map(([letter, text]) => (
-                        <li key={letter} className="rounded-control border border-line px-3 py-1.5">
-                          <span className="font-semibold">{letter}.</span> {text}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <dl className="mt-3 grid gap-1 text-sm">
-                    <div>
-                      <dt className="inline text-ink-muted">Your answer: </dt>
-                      <dd className="inline text-ink">{learnerAnswer(q, item?.learner_answer)}</dd>
-                    </div>
-                    <div>
-                      <dt className="inline text-ink-muted">Answer: </dt>
-                      <dd className="inline text-ink">{q.type === "multiple_choice" && q.choices ? `${q.answer}. ${q.choices[q.answer]}` : q.answer}</dd>
-                    </div>
-                    {item?.feedback && (
-                      <div>
-                        <dt className="inline text-ink-muted">Feedback: </dt>
-                        <dd className="inline text-ink">{item.feedback}</dd>
-                      </div>
+          <Card title="Your Kicks ⚽">
+            <ul className="grid gap-2">
+              {questions.map((q) => {
+                const item = byId.get(q.id);
+                const ok = item?.result === "right";
+                const answer = q.type === "multiple_choice" && q.choices ? q.choices[q.answer] : q.answer;
+                return (
+                  <li
+                    key={q.id}
+                    className={`rounded-control px-3 py-2 text-sm font-bold ${ok ? "bg-success-soft text-success" : "bg-danger-soft text-danger"}`}
+                  >
+                    {ok ? "✅" : "❌"} Q{q.position}: {short(q.prompt)} — {ok ? "Goal! ⚽" : `Missed (answer: ${answer})`}
+                    {!ok && (
+                      <span className="mt-1 block font-normal text-ink">
+                        You kicked: {learnerAnswer(q, item?.learner_answer)}. {q.explanation}
+                      </span>
                     )}
-                    <div>
-                      <dt className="inline text-ink-muted">Why: </dt>
-                      <dd className="inline text-ink">{q.explanation}</dd>
-                    </div>
-                  </dl>
-                </Card>
-              );
-            })}
-          </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </Card>
 
           {results.next_steps.length > 0 && (
-            <Notice title="Practice next">
-              <ul className="list-inside list-disc">
-                {results.next_steps.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </Notice>
+            <div className="rounded-card border border-line bg-success-soft p-5">
+              <p className="font-display text-lg font-extrabold text-brand-ink">🎯 Practice Next:</p>
+              <p className="mt-1 text-ink">{results.next_steps[0]}</p>
+              <p className="mt-2 font-bold text-brand-ink">You&apos;re SO close to mastering this! 🌟</p>
+              {results.next_steps.slice(1).map((s) => (
+                <p key={s} className="mt-2 border-t border-line pt-2 text-sm text-ink-muted">
+                  💡 Tip: {s}
+                </p>
+              ))}
+            </div>
           )}
 
-          <div className="flex flex-wrap gap-3">
-            <form action={tryNewSet.bind(null, id)}>
-              <Button type="submit" size="lg">
-                Try a new set on this material
-              </Button>
-            </form>
-            <ButtonLink href="/sessions/new" size="lg" variant="secondary">
-              Start a new session
-            </ButtonLink>
-          </div>
+          <form action={tryNewSet.bind(null, id)}>
+            <Button type="submit" size="lg" className="h-14 w-full text-lg">
+              ⚽ Practice Again!
+            </Button>
+          </form>
+          <ButtonLink href="/sessions/new" variant="quiet" className="justify-self-center">
+            Load a new playbook
+          </ButtonLink>
         </div>
       )}
     </PageShell>
