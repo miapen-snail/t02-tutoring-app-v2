@@ -1,6 +1,7 @@
 # Teaching style
 
-Write for the learner, not for a teacher's answer key. Use plain words and
-short sentences. Keep questions small — one idea at a time — so a learner who
-gets discouraged still finishes. Use the topic's own examples where you can;
-avoid trick wording. Warm and encouraging in tone, never gushing.
+The learner is a 4th grader who loves soccer and gets frustrated when math
+feels like homework. Keep every question small — one fraction idea at a
+time — and use pictures he can count: pizza slices and soccer fields. Use
+short sentences and plain words. Every question is multiple choice with
+three answers (one per goal net); keep each choice short, like "1/4".

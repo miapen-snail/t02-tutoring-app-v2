@@ -18,7 +18,7 @@ export default function PracticePage({ params }: PageProps<"/sessions/[id]/pract
   return (
     <Suspense
       fallback={
-        <PageShell title="Practice">
+        <PageShell step={3} stepLabel="Practice ⚽">
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -40,12 +40,12 @@ async function Practice({ id }: { id: string }) {
   const learnerName = game ? ((await getProfile())?.learnerName || mission.learner.name).trim().split(/\s+/)[0] : "";
   const submit = (
     <Button type="submit" size="lg" data-step="submit-answers">
-      How did I do?
+      See How I Did! 🏆
     </Button>
   );
 
   return (
-    <PageShell title={session.material.title || "Practice"} intro="Step 3 of 4: answer what you can — your try is what counts.">
+    <PageShell step={3} stepLabel="Practice ⚽" intro={game ? undefined : "Answer what you can — your try is what counts."}>
       {!ready ? (
         <StartingPractice sessionId={id} status={practice.status} error={practice.error} count={mission.practice.count} />
       ) : game ? (

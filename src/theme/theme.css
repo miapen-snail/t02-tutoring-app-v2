@@ -13,44 +13,36 @@
  */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Page and surfaces: deep space and see-through glass panels */
-  --page: #04040e;
-  --surface: rgba(8, 22, 44, 0.72);
-  --surface-muted: rgba(14, 34, 62, 0.8);
-  --line: rgba(34, 211, 238, 0.42);
+  /* FracKick (T02 prototype): mint pitch-side background, white cards,
+     soccer green and goal-post orange */
+  --page: #f0f7f2;
+  --surface: #ffffff;
+  --surface-muted: #f0f7f2;
+  --line: #a8d5b5;
 
-  /* Text */
-  --ink: #e8faff;
-  --ink-muted: #8ec5d6;
+  --ink: #1a1a2e;
+  --ink-muted: #5b6b60;
 
-  /* Brand: the app bar, and cyan as the accent */
-  --brand: rgba(4, 10, 24, 0.85);
-  --brand-ink: #67e8f9; /* cyan: headings, labels, app name */
-  --accent: var(--mission-accent, #22d3ee); /* set from mission.config.ts on <html> */
-  --accent-ink: #e8faff; /* text on accent buttons */
-  --accent-soft: rgba(34, 211, 238, 0.1);
-  --glow: rgba(34, 211, 238, 0.5);
+  --brand: #ffffff;
+  --brand-ink: #1a7a3c;
+  --accent: var(--mission-accent, #f5a623);
+  --accent-ink: #ffffff;
+  --accent-soft: #fff3e0;
+  --glow: rgba(245, 166, 35, 0.45);
 
-  /* Meaning (also used for grading results, decision 003) */
-  --success: #4ade80;
-  --success-soft: rgba(74, 222, 128, 0.12);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.12);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
+  --pitch: #2e8b57;
+  --pitch-dark: #145a2c;
 
-  /* Keyboard focus ring */
-  --focus: #67e8f9;
+  --success: #2e7d32;
+  --success-soft: #e8f5e9;
+  --warning: #e65100;
+  --warning-soft: #fff3e0;
+  --danger: #d32f2f;
+  --danger-soft: #ffebee;
 
-  /* The animated galaxy behind every page (components/GalaxyBackground.tsx) */
-  --galaxy-star: #ffffff;
-  --galaxy-star-tint: #7df9ff;
-  --galaxy-nebula-1: rgba(88, 28, 135, 0.38); /* purple, lower left */
-  --galaxy-nebula-2: rgba(14, 116, 144, 0.3); /* teal, upper right */
-  --galaxy-nebula-3: rgba(37, 99, 235, 0.14); /* blue, middle */
-  --galaxy-glow: rgba(34, 211, 238, 0.1); /* follows the cursor */
+  --focus: #f5a623;
 }
 
 /*
@@ -80,6 +72,8 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-focus: var(--focus);
+  --color-pitch: var(--pitch);
+  --color-pitch-dark: var(--pitch-dark);
 
   /* Fonts (loaded in fonts.ts) */
   --font-sans: var(--font-body);
@@ -87,63 +81,46 @@
   --font-mono: var(--font-code);
 
   /* Corners */
-  --radius-control: 0.5rem;
-  --radius-card: 0.875rem;
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
 
   /* Effects: glass panels with a cyan edge, and the HUD glow */
-  --shadow-card: inset 0 0 0 1px rgba(34, 211, 238, 0.2), 0 0 22px rgba(34, 211, 238, 0.12);
+  --shadow-card: 0 4px 14px rgba(26, 122, 60, 0.12);
   --shadow-glow: 0 0 0 1px var(--glow), 0 0 18px var(--glow);
 }
 
-/* ---- HUD effects ---- */
+/* ---- FracKick look ---- */
 
-/* Deep space. The stars, nebulae and cursor glow are drawn by
-   components/GalaxyBackground.tsx (colors above); never printed. */
 body {
   background-color: var(--page);
 }
-@media print {
-  .galaxy { display: none; }
-}
 
-/* Page and panel headings: uppercase cyan with a glow */
 h1,
 h2 {
   color: var(--brand-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  text-shadow: 0 0 14px var(--glow);
+  font-weight: 800;
 }
 
-/* ---- Hooks used by the building blocks (web/src/components/ui) ---- */
-
 .app-bar {
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.15);
+  border-bottom: 2px solid var(--brand-ink);
 }
 .app-bar .app-name {
   color: var(--brand-ink);
-  text-shadow: 0 0 12px var(--glow);
-}
-
-.card {
-  backdrop-filter: blur(4px);
+  font-weight: 800;
 }
 
 .btn {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 800;
+  border-radius: 9999px;
 }
 .btn-primary {
-  background: rgba(34, 211, 238, 0.16);
-  border: 1px solid rgba(34, 211, 238, 0.7);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+  background: var(--brand-ink);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(26, 122, 60, 0.3);
 }
 
-/* Short field labels only (checkbox sentences stay in normal case) */
 .field-label {
-  color: var(--brand-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.75rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.875rem;
 }

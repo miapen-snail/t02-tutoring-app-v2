@@ -1,22 +1,22 @@
 {
-  "title": "Place value notes",
-  "summary": "These notes explain how each digit in a number has a place that says what it is worth. They cover reading numbers like 345 as 300 + 40 + 5, comparing numbers place by place, and regrouping 10 of one place into 1 of the next.",
+  "title": "4th Grade Fractions",
+  "summary": "Leo's worksheet is about fractions as slices of a pizza: the bottom number says how many equal slices, the top number says how many you have. It also compares fractions and adds fractions with the same bottom number.",
   "key_ideas": [
     {
-      "title": "Each digit has a place",
-      "explanation": "Where a digit sits in a number tells you what it is worth — hundreds, tens or ones."
+      "title": "A fraction is equal slices",
+      "explanation": "The bottom number is how many equal slices the pizza is cut into; the top number is how many slices you have."
     },
     {
-      "title": "Expanded form",
-      "explanation": "A number can be written as the sum of what each digit is worth, like 345 = 300 + 40 + 5."
+      "title": "Comparing fractions",
+      "explanation": "When the bottom numbers are the same, the fraction with the bigger top number is bigger, like 2/3 > 1/3."
     },
     {
-      "title": "Comparing numbers",
-      "explanation": "To see which number is bigger, compare digits starting at the biggest place, not the ones place."
+      "title": "Adding same-size slices",
+      "explanation": "To add fractions with the same bottom number, add the tops and keep the bottom: 1/4 + 1/4 = 2/4."
     },
     {
-      "title": "Regrouping",
-      "explanation": "Ten of one place makes one of the next place up — 10 ones is 1 ten, 10 tens is 1 hundred."
+      "title": "Same amount, different names",
+      "explanation": "Some fractions are equal even though they look different: 2/4 is the same as 1/2."
     }
   ]
 }

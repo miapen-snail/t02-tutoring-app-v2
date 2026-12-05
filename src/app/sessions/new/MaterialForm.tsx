@@ -68,28 +68,14 @@ export function MaterialForm({ kinds }: { kinds: string[] }) {
 
   return (
     <form onSubmit={onSubmit} className="grid gap-5">
-      {allowText && (
-        <div className="grid gap-2">
-          <label htmlFor="text" className="text-sm font-medium text-ink">
-            {mission.material.prompt}
-          </label>
-          <textarea
-            id="text"
-            name="text"
-            rows={7}
-            disabled={working}
-            placeholder={mission.material.examples}
-            className="rounded-control border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink-muted focus:border-accent"
-          />
-          <p className="text-sm text-ink-muted">{mission.material.examples}</p>
-        </div>
-      )}
-
       {fileKinds.length > 0 && (
-        <div className="grid gap-2">
-          <label htmlFor="files" className="text-sm font-medium text-ink">
-            {allowText ? "…or upload" : mission.material.prompt}
-          </label>
+        <label
+          htmlFor="files"
+          className="grid cursor-pointer place-items-center gap-1 rounded-card border-2 border-dashed border-brand-ink bg-surface px-4 py-8 text-center"
+        >
+          <span aria-hidden className="text-5xl">📷</span>
+          <span className="font-display text-lg font-extrabold text-brand-ink">Tap to take a photo of your worksheet</span>
+          <span className="text-sm text-ink-muted">{mission.material.examples}</span>
           <input
             id="files"
             type="file"
@@ -100,32 +86,48 @@ export function MaterialForm({ kinds }: { kinds: string[] }) {
               setFiles(Array.from(e.target.files ?? []).slice(0, MAX_FILES));
               setStatus({ kind: "idle" });
             }}
-            className="rounded-control border border-dashed border-line bg-surface-muted p-4 text-sm text-ink file:mr-3 file:rounded-control file:border-0 file:bg-accent file:px-3 file:py-2 file:text-accent-ink"
+            className="sr-only"
           />
-          <p className="text-sm text-ink-muted">
-            {[
-              fileKinds.includes("photo") ? "photos or screenshots" : "",
-              fileKinds.includes("pdf") ? "a PDF" : "",
-            ]
-              .filter(Boolean)
-              .join(" or ")}
-            ; up to {MAX_FILES} files, {MAX_PAGES} pages total.
-          </p>
           {files.length > 0 && (
-            <ul className="text-sm text-ink-muted">
+            <ul className="mt-2 text-sm text-ink">
               {files.map((f) => (
-                <li key={f.name + f.size}>• {f.name}</li>
+                <li key={f.name + f.size}>✅ {f.name}</li>
               ))}
             </ul>
           )}
+          <span className="text-xs text-ink-muted">
+            Photos or a PDF; up to {MAX_FILES} files, {MAX_PAGES} pages total.
+          </span>
+        </label>
+      )}
+
+      {allowText && fileKinds.length > 0 && (
+        <div className="flex items-center gap-3 text-sm font-bold text-ink-muted" aria-hidden>
+          <span className="h-px flex-1 bg-line" /> OR <span className="h-px flex-1 bg-line" />
+        </div>
+      )}
+
+      {allowText && (
+        <div className="grid gap-2">
+          <label htmlFor="text" className="sr-only">
+            Paste your notes
+          </label>
+          <textarea
+            id="text"
+            name="text"
+            rows={4}
+            disabled={working}
+            placeholder="Paste your notes here..."
+            className="rounded-card border border-line bg-surface-muted px-4 py-3 text-ink placeholder:text-ink-muted focus:border-accent"
+          />
         </div>
       )}
 
       {status.kind === "error" && <Notice tone="danger">{status.message}</Notice>}
       {status.kind === "working" && <Notice>{status.message}</Notice>}
 
-      <Button type="submit" size="lg" disabled={working}>
-        {working ? "Working…" : "Continue"}
+      <Button type="submit" size="lg" disabled={working} className="h-14 text-lg">
+        {working ? "Working…" : "Start Practice! ⚽"}
       </Button>
     </form>
   );

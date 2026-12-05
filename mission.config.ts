@@ -24,26 +24,26 @@ export interface MissionConfig {
 }
 
 export const mission: MissionConfig = {
-  appName: "Learning Mission",
-  tagline: "Practice built around one learner, from what they're studying.",
+  appName: "FracKick",
+  tagline: "Kick the ball at the right fraction and score goals.",
   learner: {
-    name: "Alex",
-    persona: "a 3rd grader who gets discouraged by long worksheets",
-    goal: "feel confident on next week's quiz",
+    name: "Leo",
+    persona: "a 9-year-old 4th grader who loves soccer and gets frustrated when math feels like homework",
+    goal: "get better at math and score goals",
   },
-  topic: "place value",
+  topic: "fractions",
   level: "beginner",
   material: {
     kinds: ["text", "photo", "pdf"],
-    prompt: "What is Alex studying?",
-    examples: "e.g. class notes, a textbook page, or a photo of a worksheet about place value",
+    prompt: "Show me what you're working on",
+    examples: "Snap Leo's fractions worksheet from school ⚽",
   },
   practice: {
-    questionTypes: ["multiple_choice", "fill_in", "short_answer"],
+    questionTypes: ["multiple_choice"],
     count: 5,
-    mode: "quiz", // "game" turns screen 3 into the team's game: see src/features/game/README.md
+    mode: "game", // "game" turns screen 3 into the team's game: see src/features/game/README.md
   },
-  feedback: { tone: "encouraging" },
+  feedback: { tone: "playful" },
   features: ["read-aloud"],
-  theme: { accent: "#00d8ff" },
+  theme: { accent: "#F5A623" },
 };

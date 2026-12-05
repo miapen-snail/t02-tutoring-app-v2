@@ -11,8 +11,12 @@ export const metadata: Metadata = { title: "Get to know me" };
 // to data/profile.json. Home redirects here until it's done.
 export default function OnboardPage() {
   return (
-    <PageShell title="Get to know me" intro="Step 1 of 4: a few details, once. The app uses them to pitch its practice questions.">
-      <Card className="max-w-xl">
+    <PageShell step={1} title="Hey there, superstar! ⚽" intro="Let's set up your player profile">
+      <Card className="relative max-w-xl">
+        <span aria-hidden className="pointer-events-none absolute left-3 top-3 opacity-20">⚽</span>
+        <span aria-hidden className="pointer-events-none absolute right-3 top-3 opacity-20">⚽</span>
+        <span aria-hidden className="pointer-events-none absolute bottom-3 left-3 opacity-20">⚽</span>
+        <span aria-hidden className="pointer-events-none absolute bottom-3 right-3 opacity-20">⚽</span>
         <Suspense fallback={<p className="text-ink-muted">Loading…</p>}>
           <OnboardForm />
         </Suspense>
@@ -33,54 +37,50 @@ async function OnboardForm() {
 
   return (
     <form action={saveOnboarding} className="grid gap-5">
+      <div aria-hidden className="mx-auto grid size-20 place-items-center rounded-full border-4 border-brand-ink bg-surface-muted text-4xl">
+        👕
+      </div>
+      <input type="hidden" name="persona" value={defaults.persona} />
       <TextField
-        label="Learner's name or nickname"
+        label="Your name"
         name="name"
         required
         maxLength={40}
         defaultValue={defaults.name}
         autoComplete="off"
+        className="[&_input]:bg-surface-muted"
       />
       <TextField
-        label="About the learner (optional)"
-        name="persona"
-        maxLength={200}
-        defaultValue={defaults.persona}
-        hint="e.g. a 3rd grader who loves dinosaurs — used to pitch the questions."
-        autoComplete="off"
-      />
-      <TextField
-        label="Why are they learning this? (optional)"
-        name="goal"
-        maxLength={200}
-        defaultValue={defaults.goal}
-        hint="e.g. to feel confident on next week's quiz."
-        autoComplete="off"
-      />
-      <TextField
-        label="What they're learning"
+        label="What are you learning?"
         name="topic"
         maxLength={120}
-        defaultValue={defaults.topic}
+        defaultValue={defaults.topic === "fractions" ? "Fractions 🍕" : defaults.topic}
         autoComplete="off"
+        className="[&_input]:bg-surface-muted"
       />
-      <div className="grid gap-2">
-        <label htmlFor="level" className="field-label">
-          Level
-        </label>
-        <select
-          id="level"
-          name="level"
-          defaultValue={defaults.level}
-          className="rounded-control border border-line bg-surface-muted px-3 py-2 text-ink"
-        >
-          <option value="beginner">Beginner</option>
-          <option value="intermediate">Intermediate</option>
-          <option value="advanced">Advanced</option>
-        </select>
-      </div>
-      <Button type="submit" size="lg" data-step="save-profile">
-        Save and continue
+      <TextField
+        label="Why are you learning it?"
+        name="goal"
+        maxLength={200}
+        defaultValue={defaults.goal === mission.learner.goal ? "To get better at math and score goals! ⚽" : defaults.goal}
+        autoComplete="off"
+        className="[&_input]:bg-surface-muted"
+      />
+      <fieldset className="grid gap-2">
+        <legend className="field-label mb-2">What&apos;s your level?</legend>
+        <div className="grid grid-cols-3 gap-2">
+          {(["beginner", "intermediate", "advanced"] as const).map((level) => (
+            <label key={level} className="cursor-pointer">
+              <input type="radio" name="level" value={level} defaultChecked={defaults.level === level} className="peer sr-only" />
+              <span className="flex h-11 items-center justify-center gap-1 rounded-full border-2 border-line bg-surface text-sm font-bold text-ink peer-checked:border-accent peer-checked:bg-accent peer-checked:text-accent-ink peer-focus-visible:ring-2 peer-focus-visible:ring-focus">
+                {level[0].toUpperCase() + level.slice(1)}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Button type="submit" size="lg" data-step="save-profile" className="h-14 text-lg">
+        Save &amp; Kick Off! ⚽
       </Button>
     </form>
   );
